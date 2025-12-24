@@ -1,0 +1,184 @@
+:root{
+    --bg-start: #f6fbff;
+    --bg-end: #eef6ff;
+    --card: #ffffff;
+    /* stronger muted for contrast */
+    --muted: #374151;
+    --primary: #6C63FF;
+    --accent: #06b6d4;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --radius: 12px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(135deg,var(--bg-start),var(--bg-end));
+    color: #111827;
+}
+
+/* Container card */
+.container{
+    position:relative; /* allow decorative pseudo-element */
+    max-width:920px;
+    margin:48px auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.98));
+    padding:28px;
+    border-radius:18px;
+    box-shadow: 0 8px 30px rgba(15,23,42,0.08);
+    border: 1px solid rgba(99,102,241,0.06);
+}
+
+/* Decorative background (pseudo-element) */
+.container::before{
+    content: '';
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    max-width: 1400px;
+    height: 240px;
+    background-image: url('back.png');
+    background-size: cover;
+    background-position: center top;
+    opacity: 0.10;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 16px;
+    filter: blur(.6px) saturate(.95);
+}
+
+@media (max-width:720px){
+    .container::before{display:none}
+}
+
+.hero{
+    text-align:center;
+    margin-bottom: 18px;
+}
+.hero h1{
+    margin:0 0 6px 0;
+    font-family: 'Story Script', cursive;
+    font-size:40px;
+    color: var(--primary);
+}
+.hero .subtitle{
+    margin:0;
+    color: var(--muted);
+    font-size:16px;
+}
+
+/* Form grid */
+.form-grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:12px 18px;
+}
+
+.form-group{width:100%;}
+.form-group.form-full{grid-column: 1 / -1}
+
+label{display:block;margin-bottom:8px;font-weight:600;color:var(--muted);font-size:15px}
+
+.input-wrap{display:flex;align-items:center;background:#fafafa;border:1px solid #e6e9ef;padding:8px 12px;border-radius:10px;transition:box-shadow .15s, border-color .15s}
+.input-wrap:focus-within{box-shadow:0 4px 18px rgba(27,33,81,0.06);border-color:rgba(108,99,255,0.35)}
+.input-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);margin-right:8px}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea{
+    border:0;outline:none;background:transparent;font-size:15px;color:#111827;width:100%;padding:6px 0;
+}
+
+textarea{min-height:92px;resize:vertical}
+
+.fieldError{color:var(--danger);font-size:13px;margin-top:6px;min-height:18px}
+
+.form-actions{margin-top:16px;display:flex;align-items:center;gap:12px}
+
+.btn{padding:10px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:600;transition:transform .08s ease, box-shadow .12s ease}
+.btn:active{transform:translateY(1px)}
+
+.btn-primary{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;box-shadow:0 6px 18px rgba(108,99,255,0.18)}
+.btn-primary:hover{filter:brightness(.98)}
+
+.submitMsg{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    justify-content:center;
+    text-align:center;
+    font-size:18px;
+    color:var(--success);
+    margin:12px 0;
+    padding:10px 14px;
+    background: rgba(34,197,94,0.06);
+    border-radius:10px;
+    border:1px solid rgba(34,197,94,0.12);
+    animation: fade-in-up .45s ease both;
+}
+.success-icon{display:inline-flex;width:28px;height:28px;flex:0 0 28px}
+.submit-sub{margin-left:6px;color:var(--muted);font-size:14px;display:inline-block}
+
+/* Motion toggle button */
+.motion-toggle{
+    margin-left:10px;
+    background: transparent;
+    border: 1px solid rgba(15,23,42,0.06);
+    color: var(--muted);
+    padding:6px 8px;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+}
+.motion-toggle[aria-pressed='true']{opacity:0.6}
+
+.errorMsg{display:block;text-align:center;font-size:15px;color:var(--danger);margin:12px 0}
+
+@keyframes fade-in-up{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* submit-again action */
+.submitSubAction{ text-align:center;margin-top:12px }
+.submitSubAction a.btn{ padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;text-decoration:none }
+
+
+/* fade out class */
+.fade-out{
+    animation: fade-out 0.6s ease forwards;
+}
+@keyframes fade-out{to{opacity:0;transform:translateY(-8px)}}
+
+/* confetti canvas overlay */
+.confetti-canvas{
+    position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;mix-blend-mode:normal;
+}
+
+
+/* responsive */
+@media (min-width:720px){
+    .form-grid{grid-template-columns:repeat(2,1fr)}
+    .form-group.form-full{grid-column:1 / -1}
+}
+
+/* small screens */
+@media (max-width:420px){
+    .container{padding:18px;margin:20px}
+    .hero h1{font-size:30px}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* subtle animations for focus */
+input:focus, textarea:focus{outline:none}
+
+/* Visible focus for keyboard users */
+input:focus-visible, textarea:focus-visible, .btn:focus-visible{
+    outline: 3px solid rgba(108,99,255,0.14);
+    outline-offset: 3px;
+}
+
+
+/* thankyou page tweaks */
+.thank-icon{font-size:48px;color:var(--primary);display:block;text-align:center;margin-bottom:8px}
